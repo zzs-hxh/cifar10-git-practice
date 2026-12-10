@@ -28,10 +28,20 @@
 
 纯 CPU（14 线程）训练 20 轮，用时 52.6 分钟，逐轮结果见 notebook 末尾单元的输出。
 
+## 复现验证（可直接加载权重复测）
+
+进阶训练用相同配置重新独立训练一次，并把训练好的权重保存为 `cifar_net_best.pt`（8.8 MB）。运行 `python evaluate_best.py` 加载该权重，在 CIFAR-10 测试集上**只测一次**（约几秒，不需重新训练）即得：
+
+- 测试集正确数 / 总数：`9205 / 10000`，准确率 **92.05%**
+
+结果与 notebook 中的 92.04% 一致（0.01% 的差异来自随机初始化与数据增强顺序的随机性），证明训练结果可稳定复现。
+
 ## 文件说明
 
 - `cifar10_tutorial.ipynb`：已运行并保存执行输出的笔记本
-- `cifar_net.pt`：训练后保存的模型权重
+- `cifar_net.pt`：教程基础网络（2 层卷积）保存的权重，对应 55.35% 那版
+- `cifar_net_best.pt`：进阶网络（6 层卷积）权重，对应 92.05%
+- `evaluate_best.py`：加载 `cifar_net_best.pt` 快速复测准确率的脚本（几秒出结果）
 - `notes.md`：课堂实验记录
 - `requirements.txt`：运行环境依赖版本
 - `LICENSE`：PyTorch Tutorials 许可证
