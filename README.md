@@ -1,7 +1,7 @@
 # CIFAR-10 分类器练习
 
 - 学校：广州大学
-- 班级：【请补充班级】
+- 班级：电气241（科创）
 - 姓名：张振善
 - 学号：32407700024
 
@@ -19,6 +19,7 @@
 - `cifar10_tutorial.ipynb`：已运行并保存执行输出的笔记本
 - `cifar_net.pt`：训练后保存的模型权重
 - `notes.md`：课堂实验记录
+- `requirements.txt`：运行环境依赖版本
 - `LICENSE`：PyTorch Tutorials 许可证
 
 ## 来源
